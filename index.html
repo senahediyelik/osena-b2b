@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSENA B2B · Bayi Sipariş Sistemi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f3c64'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>O</text></svg>">
+<link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header id="ust">
+  <div class="kap ust-ic">
+    <a class="logo" href="#/katalog"><b>OSENA</b><small>MOBİLYA AKSESUARLARI · B2B</small></a>
+    <div class="ara" id="araKutu" hidden><input id="ara" type="search" placeholder="Ürün adı veya kodu ara…" autocomplete="off"></div>
+    <nav id="menu" hidden>
+      <a href="#/katalog">Katalog</a>
+      <a href="#/hizli">Hızlı Sipariş</a>
+      <a href="#/siparisler">Siparişlerim</a>
+      <a href="#/hesap">Hesabım</a>
+      <a href="#/yonetim" id="yonLink" hidden>Yönetim</a>
+      <a href="#/sepet" class="sepet-btn">Sepet <span id="sepetSay">0</span></a>
+    </nav>
+  </div>
+</header>
+<main id="ana" class="kap"><div class="yukleniyor">Yükleniyor…</div></main>
+<footer class="kap alt">OSENA Mobilya Aksesuarları · <a href="https://www.osena.com.tr" target="_blank" rel="noopener">osena.com.tr</a> · Fiyatlar TL olup KDV hariçtir.</footer>
+<div id="modal" hidden><div class="m-arka" data-kapat></div><div class="m-kutu"><button class="m-x" data-kapat aria-label="Kapat">×</button><div id="mIc"></div></div></div>
+<div id="bildirim" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://sena-teklif.vercel.app/config.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
