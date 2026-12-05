@@ -27,7 +27,7 @@
     if (!v || !v.durum) return '<span class="durum d-bilinmiyor">Stok bilgisi yakında</span>';
     var t = DURUM[v.durum] || v.durum;
     if (v.durum === 'uretimde' && v.tahmini) t += ' · tahmini ' + tarih(v.tahmini);
-    if (v.durum === 'stokta' && v.stok != null) t += ' (' + v.stok + ')';
+    if (v.durum === 'stokta' && v.stok != null && profil && profil.admin) t += ' (' + v.stok + ')';
     return '<span class="durum d-' + h(v.durum) + '">' + h(t) + '</span>';
   }
   var SDURUM = { yeni: 'Yeni', onaylandi: 'Onaylandı', hazirlaniyor: 'Hazırlanıyor', sevk: 'Sevk edildi', teslim: 'Teslim edildi', iptal: 'İptal' };
@@ -439,11 +439,12 @@
       function ciz() {
         var q = $('#yAra').value.trim().toLocaleLowerCase('tr');
         var l = d.filter(function (u) { return !q || (u.kod + ' ' + u.ad).toLocaleLowerCase('tr').indexOf(q) >= 0; }).slice(0, 60);
-        $('#yUL').innerHTML = '<div class="tablo-kap"><table><thead><tr><th>Kod</th><th>Ürün</th><th>Renk</th><th>Liste fiyatı</th><th>Durum</th><th>Stok</th><th>Tahmini giriş</th><th></th></tr></thead><tbody>' +
+        $('#yUL').innerHTML = '<div class="tablo-kap"><table><thead><tr><th>Kod</th><th>Ürün</th><th>Renk</th><th>Mikro stok kodu</th><th>Liste fiyatı</th><th>Durum</th><th>Stok</th><th>Tahmini giriş</th><th></th></tr></thead><tbody>' +
           l.map(function (u) {
             var vs = u.varyant && u.varyant.length ? u.varyant : [{}];
             return vs.map(function (v, i) {
               return '<tr data-kod="' + h(u.kod) + '" data-i="' + i + '"><td>' + (i ? '' : '<b>' + h(u.kod) + '</b>') + '</td><td>' + (i ? '' : h(u.ad) + (u.aktif ? '' : ' <span class="rozet r-iptal">pasif</span>')) + '</td><td>' + h(v.renk || '—') + '</td>' +
+                '<td><input data-f="mikro_kod" value="' + h(v.mikro_kod || '') + '" placeholder="otomatik" style="width:120px"' + (u.varyant.length ? '' : ' disabled') + '>' + (v.mikro_guncelleme ? '<br><span class="mini">Mikro: ' + tarih(v.mikro_guncelleme) + '</span>' : '') + '</td>' +
                 '<td><input data-f="fiyat" type="number" step="0.01" value="' + (v.fiyat == null ? '' : v.fiyat) + '" style="width:100px"' + (u.varyant.length ? '' : ' disabled') + '></td>' +
                 '<td><select data-f="durum" style="width:130px"' + (u.varyant.length ? '' : ' disabled') + '><option value="">—</option>' + Object.keys(DURUM).map(function (k) { return '<option value="' + k + '"' + (v.durum === k ? ' selected' : '') + '>' + DURUM[k] + '</option>'; }).join('') + '</select></td>' +
                 '<td><input data-f="stok" type="number" value="' + (v.stok == null ? '' : v.stok) + '" style="width:80px"' + (u.varyant.length ? '' : ' disabled') + '></td>' +
@@ -457,7 +458,7 @@
             var vs = (u.varyant || []).map(function (v, i) {
               var tr = $('#yUL tr[data-kod="' + CSS.escape(u.kod) + '"][data-i="' + i + '"]'); var n = Object.assign({}, v);
               var f = $('[data-f=fiyat]', tr).value, s = $('[data-f=stok]', tr).value;
-              n.fiyat = f === '' ? null : +f; n.durum = $('[data-f=durum]', tr).value || null; n.stok = s === '' ? null : +s; n.tahmini = $('[data-f=tahmini]', tr).value || null;
+              n.fiyat = f === '' ? null : +f; n.mikro_kod = $('[data-f=mikro_kod]', tr).value.trim() || null; n.durum = $('[data-f=durum]', tr).value || null; n.stok = s === '' ? null : +s; n.tahmini = $('[data-f=tahmini]', tr).value || null;
               return n;
             });
             sb.from('b2b_urunler').update({ varyant: vs, fiyat_sor: !vs.some(function (v) { return v.fiyat != null; }), guncellendi: new Date().toISOString() }).eq('kod', u.kod).then(function (r) {
